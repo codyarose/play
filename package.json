@@ -1,5 +1,5 @@
 {
-	"name": "elden-ring",
+	"name": "play",
 	"private": true,
 	"type": "module",
 	"scripts": {
@@ -7,15 +7,19 @@
 		"cf-typegen": "wrangler types",
 		"deploy": "pnpm run build && wrangler deploy",
 		"dev": "react-router dev",
+		"dev:convex": "pnpm dlx convex dev",
 		"postinstall": "npm run cf-typegen",
 		"preview": "pnpm run build && vite preview",
-		"typecheck": "npm run cf-typegen && react-router typegen && tsc -b"
+		"typecheck": "pnpm cf-typegen && react-router typegen && tsc -b"
 	},
 	"dependencies": {
+		"convex": "^1.24.8",
+		"convex-helpers": "^0.1.92",
 		"isbot": "^5.1.27",
 		"react": "^19.1.0",
 		"react-dom": "^19.1.0",
-		"react-router": "^7.5.3"
+		"react-router": "^7.5.3",
+		"zod": "^3.25.56"
 	},
 	"devDependencies": {
 		"@cloudflare/vite-plugin": "^1.0.12",
